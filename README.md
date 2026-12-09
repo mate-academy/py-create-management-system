@@ -29,7 +29,8 @@ It has the following attributes:
 - `first_name`;
 - `last_name`;
 - `birth_date` ;
-- `average_mark` — average score of the previous year (or average score of entrance exams for the first-course students), float number;
+- `average_mark` — average score of the previous year (or average score of entrance exams for the first-course 
+students), float number;
 - `has_scholarship` — information on whether the student receives a scholarship. This is a bool value;
 - `phone_number`;
 - `address`.
@@ -82,7 +83,8 @@ It returns a list of all the `Student` class instances.
   <summary><strong>Hint</strong></summary>
   
    The `pickle` module returns only one recorded object.
-   It is necessary to implement the reading of each instance from the file for the `read_students_information` and `read_groups_information` functions.
+   It is necessary to implement the reading of each instance from the file for the `read_students_information` 
+   and `read_groups_information` functions.
 
 </details>
 
