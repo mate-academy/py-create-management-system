@@ -32,6 +32,9 @@ def write_groups_information(groups: list[Group]) -> int:
         for group in groups:
             pickle.dump(group, file)
 
+    if not groups:
+        return 0
+
     return max(len(group.students) for group in groups)
 
 
