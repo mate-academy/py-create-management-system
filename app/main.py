@@ -1,6 +1,5 @@
 import dataclasses
 import pickle
-
 from datetime import datetime
 
 
@@ -66,7 +65,7 @@ def read_students_information() -> list[Student]:
             try:
                 student = pickle.load(file)
                 students.append(student)
- :
+            except EOFError:
                 break
 
     return students
