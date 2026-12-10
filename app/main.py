@@ -44,7 +44,8 @@ def write_students_information(students: list[Student]) -> int:
     return len(students)
 
 
-def read_groups_information() -> listspecialties = set()
+def read_groups_information() -> list[str]:
+    specialties = set()
 
     with open("groups.pickle", "rb") as file:
         while True:
@@ -57,14 +58,15 @@ def read_groups_information() -> listspecialties = set()
     return list(specialties)
 
 
-def read_students_information() -> liststudents = []
+def read_students_information() -> list[Student]:
+    students = []
 
     with open("students.pickle", "rb") as file:
         while True:
             try:
                 student = pickle.load(file)
                 students.append(student)
-            except EOFError:
+ :
                 break
 
     return students
