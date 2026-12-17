@@ -36,6 +36,7 @@ def write_groups_information(groups: list[Group]) -> int:
 
     return max(len(group.students) for group in groups)
 
+
 def write_students_information(students: list[Student]) -> int:
     with open("students.pickle", "wb") as file:
         pickle.dump(students, file)
