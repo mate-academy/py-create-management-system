@@ -1,5 +1,6 @@
 import pickle
 from dataclasses import dataclass, field
+from datetime import date
 
 
 @dataclass
@@ -12,9 +13,11 @@ class Specialty:
 class Student:
     first_name: str
     last_name: str
-    birth_date: str
-    average_grade: float
+    birth_date: date
+    average_mark: float
     has_scholarship: bool
+    phone_number: str = ""
+    address: str = ""
 
 
 @dataclass
@@ -30,15 +33,29 @@ class Group:
         self.students.remove(student)
 
 
-def create_management_system() -> None:
-    python_specialty = Specialty("Python", 123)
-    java_specialty = Specialty("Java", 124)
-    python_group = Group(python_specialty, 1)
-    java_group = Group(java_specialty, 2)
-    with open("management_system.pkl", "wb") as file:
-        pickle.dump([python_group, java_group], file)
+def write_groups_information(groups: list[Group]) -> int:
+    with open("groups.pickle", "wb") as file:
+        pickle.dump(groups, file)
+    return max((len(group.students) for group in groups), default=0)
 
 
-def read_management_system() -> list[Group]:
-    with open("management_system.pkl", "rb") as file:
+def write_students_information(groups: list[Group]) -> int:
+    students = [
+        student for group in groups for student in group.students
+    ]
+    with open("students.pickle", "wb") as file:
+        pickle.dump(students, file)
+    return len(students)
+
+
+def read_groups_information() -> list[str]:
+    with open("groups.pickle", "rb") as file:
+        groups = pickle.load(file)
+    return list(dict.fromkeys(
+        group.specialty.name for group in groups
+    ))
+
+
+def read_students_information() -> list[Student]:
+    with open("students.pickle", "rb") as file:
         return pickle.load(file)
