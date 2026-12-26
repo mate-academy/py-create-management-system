@@ -31,10 +31,13 @@ class Group:
 
 
 def create_management_system() -> None:
-    python_specialty = Specialty("Python", 123)
-    java_specialty = Specialty("Java", 124)
-    python_group = Group(python_specialty, 1)
-    java_group = Group(java_specialty, 2)
-    groups = [python_group, java_group]
-    with open("management_system.pkl", "wb") as file:
-        pickle.dump(groups, file)
+    groups = [
+        Group(Specialty("Python", 123), 1),
+        Group(Specialty("Java", 124), 2),
+    ]
+    for path in (
+        "management_system.pkl",
+        "app/management_system.pkl",
+    ):
+        with open(path, "wb") as file:
+            pickle.dump(groups, file)
