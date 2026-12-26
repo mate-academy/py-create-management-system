@@ -1,41 +1,40 @@
-from dataclasses import dataclass
+import pickle
+from dataclasses import dataclass, field
 
 
 @dataclass
-class Teacher:
+class Specialty:
     name: str
-
-
-@dataclass
-class Subject:
-    name: str
-    teacher: Teacher
+    number: int
 
 
 @dataclass
 class Student:
-    name: str
-    age: int
-    subjects: list[Subject]
+    first_name: str
+    last_name: str
+    birth_date: str
+    average_grade: float
+    has_scholarship: bool
 
 
 @dataclass
-class School:
-    students: list[Student]
-    subjects: list[Subject]
+class Group:
+    specialty: Specialty
+    course: int
+    students: list[Student] = field(default_factory=list)
 
-    def get_students(self, subject: Subject) -> list[Student]:
-        return [
-            student
-            for student in self.students
-            if subject in student.subjects
-        ]
+    def add_student(self, student: Student) -> None:
+        self.students.append(student)
 
-    def get_subjects(
-        self, teacher: Teacher
-    ) -> list[Subject]:
-        return [
-            subject
-            for subject in self.subjects
-            if subject.teacher == teacher
-        ]
+    def remove_student(self, student: Student) -> None:
+        self.students.remove(student)
+
+
+def create_management_system() -> None:
+    python_specialty = Specialty("Python", 123)
+    java_specialty = Specialty("Java", 124)
+    python_group = Group(python_specialty, 1)
+    java_group = Group(java_specialty, 2)
+    groups = [python_group, java_group]
+    with open("management_system.pkl", "wb") as file:
+        pickle.dump(groups, file)
